@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -224,3 +224,53 @@
 :root.dark { color-scheme: dark; }
 section { transition: background-color .28s ease, background .28s ease; }
 @media (prefers-reduced-motion: reduce) { section { transition: none; } }
+
+/* ---------- Editorial agency theme ---------- */
+:root {
+  --ink: #0b0b0b;
+  --paper: #e9e8e4;
+  --paper-soft: #f3f2ee;
+  --line-dark: rgba(255, 255, 255, 0.14);
+  --line-light: rgba(11, 11, 11, 0.14);
+}
+
+/* Large uppercase editorial headings used across every page. */
+.display-xl,
+.display-lg,
+.display-md {
+  font-family: 'Space Grotesk', 'Inter', sans-serif;
+  text-transform: uppercase;
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 0.98;
+}
+.display-xl { font-size: clamp(3.2rem, 13.5vw, 13rem); line-height: 0.88; letter-spacing: -0.06em; }
+.display-lg { font-size: clamp(2rem, 5.2vw, 4.6rem); }
+.display-md { font-size: clamp(1.6rem, 3.4vw, 3rem); }
+
+.eyebrow {
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.marquee-track { width: max-content; animation: marquee 38s linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+
+.link-underline { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size 0.35s ease; }
+.link-underline:hover { background-size: 100% 1px; }
+
+/* Subtle film grain used on dark sections. */
+.grain::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none; }
+}

@@ -1,98 +1,92 @@
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
-import { Container, Typography, Box, Button } from '@mui/material';
 import { Link } from 'react-router-dom';
-import { Calendar, ArrowRight } from 'lucide-react';
+import { ArrowUpRight, Check } from 'lucide-react';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import WhatsAppButton from '@/components/WhatsAppButton';
-import GrowthEngine from '@/components/sections/GrowthEngine';
-import AcquisitionServices from '@/components/sections/AcquisitionServices';
-import CTASection from '@/components/sections/CTASection';
-import FAQ from '@/components/sections/FAQ';
-import { useTheme } from '@/context/ThemeContext';
+import PageHeader from '@/components/agency/PageHeader';
+import Reveal from '@/components/agency/Reveal';
+import Process from '@/components/sections/Process';
+import ContactBlock from '@/components/sections/ContactBlock';
+import { agencyServices } from '@/data/agency';
 
-const Services: React.FC = () => {
-  const { mode } = useTheme();
-  const isDark = mode === 'dark';
+const Services: React.FC = () => (
+  <>
+    <Helmet>
+      <title>Services | Web Design, WordPress, Elementor Pro, SEO & Lead Generation | Able Digital</title>
+      <meta
+        name="description"
+        content="Website design and development, WordPress, Elementor Pro, SEO, digital marketing and lead generation, and Google Business Profile optimisation from Able Digital."
+      />
+    </Helmet>
+    <div className="min-h-screen flex flex-col bg-[#0b0b0b]">
+      <Navbar />
+      <main className="flex-1">
+        <PageHeader
+          eyebrow="Services"
+          title={
+            <>
+              Everything you need to get found and get enquiries
+            </>
+          }
+          intro="Six connected services, from the website itself to the search visibility, local presence and campaigns that bring customers to it."
+        />
 
-  return (
-    <>
-      <Helmet>
-        <title>Lead Generation, Google Ads, Local SEO & CRM | Able Digital</title>
-        <meta name="description" content="Five connected services for qualified leads, Google Ads and Local SEO, website conversions, CRM follow-up and genuine customer review growth." />
-      </Helmet>
-      <div className="min-h-screen flex flex-col">
-        <Navbar />
-        <main className="flex-1">
-          <section
-            className="section-padding relative overflow-hidden"
-            style={{
-              background: isDark
-                ? 'radial-gradient(1000px 500px at 50% -10%, rgba(212,175,55,0.10), transparent 60%), #0a0a0a'
-                : 'radial-gradient(1000px 500px at 50% -10%, rgba(212,175,55,0.15), transparent 60%), #ffffff',
-            }}
-          >
-            <Container maxWidth="md" className="text-center">
-              <Typography sx={{ color: '#D4AF37', fontWeight: 700, letterSpacing: 2, fontSize: '0.75rem', textTransform: 'uppercase', mb: 2 }}>
-                The Growth System
-              </Typography>
-              <Typography
-                className="font-display"
-                sx={{
-                  fontSize: { xs: '2.25rem', md: '3.5rem' },
-                  fontWeight: 700,
-                  letterSpacing: '-0.02em',
-                  lineHeight: 1.05,
-                  color: isDark ? '#fff' : '#0a0a0a',
-                  mb: 3,
-                }}
-              >
-                The growth services behind <span className="text-primary">more booked jobs.</span>
-              </Typography>
-              <Typography sx={{ color: isDark ? '#b5b5b5' : '#4b5563', fontSize: '1.15rem', lineHeight: 1.6, mb: 5, maxWidth: 640, mx: 'auto' }}>
-                We help service businesses get discovered, turn interest into enquiries, follow up with prospective customers, and measure real business opportunities.
-              </Typography>
-              <div className="flex flex-wrap gap-3 justify-center">
-                <Button
-                  component={Link}
-                  to="/contact"
-                  variant="contained"
-                  size="large"
-                  startIcon={<Calendar size={18} />}
-                  sx={{ backgroundColor: '#D4AF37', color: '#0a0a0a', px: 3.5, py: 1.6, borderRadius: '10px', fontWeight: 700, '&:hover': { backgroundColor: '#E8C547' } }}
-                >
-                  Get a Free Growth Audit
-                </Button>
-                <Button
-                  component="a"
-                  href="#growth-engine"
-                  variant="outlined"
-                  size="large"
-                  endIcon={<ArrowRight size={18} />}
-                  sx={{
-                    borderColor: isDark ? 'rgba(255,255,255,0.18)' : 'rgba(0,0,0,0.18)',
-                    color: isDark ? '#fff' : '#0a0a0a',
-                    px: 3.5, py: 1.6, borderRadius: '10px', fontWeight: 600,
-                    '&:hover': { borderColor: '#D4AF37', backgroundColor: 'rgba(212,175,55,0.08)' },
-                  }}
-                >
-                  Explore the System
-                </Button>
-              </div>
-            </Container>
-          </section>
+        <section className="bg-[#e9e8e4] text-[#0b0b0b]">
+          <div className="mx-auto max-w-[1500px] px-5 sm:px-8 lg:px-12">
+            {agencyServices.map((s) => (
+              <article key={s.id} id={s.id} className="border-b border-black/15 py-16 md:py-24 last:border-b-0">
+                <div className="grid gap-10 lg:grid-cols-12">
+                  <Reveal className="lg:col-span-5">
+                    <span className="font-display text-sm tabular-nums text-black/40">{s.number}</span>
+                    <h2 className="display-md mt-3" style={{ fontSize: 'clamp(1.9rem, 4vw, 3.4rem)' }}>
+                      {s.title}
+                    </h2>
+                    <p className="mt-6 max-w-md text-base leading-relaxed text-black/70">{s.short}</p>
+                    <div className="mt-6 flex flex-wrap gap-2">
+                      {s.tools.map((t) => (
+                        <span
+                          key={t}
+                          className="rounded-full border border-black/25 px-3 py-1 text-[0.68rem] uppercase tracking-[0.14em] text-black/65"
+                        >
+                          {t}
+                        </span>
+                      ))}
+                    </div>
+                  </Reveal>
 
-          <AcquisitionServices detailed />
-          <GrowthEngine detailed />
-          <FAQ />
-          <CTASection />
-        </main>
-        <Footer />
-        <WhatsAppButton />
-      </div>
-    </>
-  );
-};
+                  <Reveal className="lg:col-span-6 lg:col-start-7" delay={0.1}>
+                    <p className="text-base md:text-lg leading-relaxed text-black/75">{s.description}</p>
+                    <p className="eyebrow text-black/45 mt-10 mb-4">What&apos;s included</p>
+                    <ul className="space-y-3">
+                      {s.deliverables.map((d) => (
+                        <li key={d} className="flex items-start gap-3 text-sm md:text-base text-black/80">
+                          <Check size={18} className="mt-1 shrink-0 text-[#a8871c]" />
+                          <span>{d}</span>
+                        </li>
+                      ))}
+                    </ul>
+                    <Link
+                      to="/contact"
+                      className="link-underline mt-8 inline-flex items-center gap-2 no-underline text-xs font-semibold uppercase tracking-[0.2em] text-black"
+                    >
+                      Ask about this service <ArrowUpRight size={14} />
+                    </Link>
+                  </Reveal>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <Process />
+        <ContactBlock />
+      </main>
+      <Footer />
+      <WhatsAppButton />
+    </div>
+  </>
+);
 
 export default Services;

@@ -1,50 +1,45 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Box, Container, Typography } from '@mui/material';
-import { useTheme } from '@/context/ThemeContext';
+import { ArrowUpRight } from 'lucide-react';
+import { agencyServices, brand, contactLines } from '@/data/agency';
 
 const Footer: React.FC = () => {
-  const { mode } = useTheme();
-  const isDark = mode === 'dark';
   const year = new Date().getFullYear();
 
   return (
-    <Box
-      component="footer"
-      className="border-t"
-      sx={{
-        borderColor: isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.06)',
-        backgroundColor: isDark ? '#0a0a0a' : '#fafafa',
-        py: 8,
-      }}
-    >
-      <Container maxWidth="lg">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-10 mb-10">
-          <div className="md:col-span-2 max-w-sm">
-            <Link to="/" className="no-underline flex items-center gap-3">
-              <img src="/brand/able-digital-logo.webp" alt="Able Digital gold AD logo" width={72} height={72} className="h-[72px] w-[72px] rounded-xl object-cover" />
-              <span className="font-display font-bold text-xl" style={{ color: isDark ? '#fff' : '#0a0a0a', letterSpacing: '-0.02em' }}>
-                Able<span style={{ color: '#D4AF37' }}>Digital</span>
+    <footer className="relative grain overflow-hidden bg-[#0b0b0b] text-white">
+      <div className="mx-auto max-w-[1500px] px-5 sm:px-8 lg:px-12 pt-20 md:pt-28">
+        <div className="grid gap-14 md:grid-cols-12">
+          <div className="md:col-span-5">
+            <Link to="/" className="inline-flex items-center gap-3 no-underline text-white">
+              <img
+                src="/brand/able-digital-logo.webp"
+                alt="Able Digital gold AD logo"
+                width={64}
+                height={64}
+                className="h-16 w-16 rounded-xl object-cover"
+              />
+              <span className="font-display text-xl font-medium uppercase tracking-[0.14em]">
+                Able<span className="text-[#D4AF37]">Digital</span>
               </span>
             </Link>
-            <Typography sx={{ mt: 2, color: isDark ? '#a0a0a0' : '#6b7280', fontSize: '0.9rem', lineHeight: 1.6 }}>
-              Customer acquisition services that help businesses get found, generate enquiries, follow up and book more jobs.
-            </Typography>
+            <p className="mt-6 max-w-sm text-sm leading-relaxed text-white/60">
+              Web design, WordPress, SEO and lead generation for businesses that want to get found, generate enquiries
+              and book more jobs.
+            </p>
           </div>
 
-          <div>
-            <Typography sx={{ fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.12em', fontWeight: 700, color: isDark ? '#d0d0d0' : '#374151', mb: 2 }}>
-              Company
-            </Typography>
-            <ul className="space-y-2">
+          <div className="md:col-span-2">
+            <p className="eyebrow text-white/45 mb-5">Studio</p>
+            <ul className="space-y-3 text-sm">
               {[
-                { l: 'Growth Services', p: '/services' },
-                { l: 'Our Work', p: '/projects' },
+                { l: 'Work', p: '/projects' },
+                { l: 'Services', p: '/services' },
                 { l: 'About', p: '/about' },
                 { l: 'Contact', p: '/contact' },
               ].map((i) => (
                 <li key={i.p}>
-                  <Link to={i.p} className="no-underline text-sm" style={{ color: isDark ? '#a0a0a0' : '#6b7280' }}>
+                  <Link to={i.p} className="link-underline no-underline text-white/80 hover:text-white">
                     {i.l}
                   </Link>
                 </li>
@@ -52,36 +47,63 @@ const Footer: React.FC = () => {
             </ul>
           </div>
 
-          <div>
-            <Typography sx={{ fontSize: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.12em', fontWeight: 700, color: isDark ? '#d0d0d0' : '#374151', mb: 2 }}>
-              Get In Touch
-            </Typography>
-            <ul className="space-y-2 text-sm" style={{ color: isDark ? '#a0a0a0' : '#6b7280' }}>
+          <div className="md:col-span-2">
+            <p className="eyebrow text-white/45 mb-5">Services</p>
+            <ul className="space-y-3 text-sm">
+              {agencyServices.map((s) => (
+                <li key={s.id}>
+                  <Link to={`/services#${s.id}`} className="link-underline no-underline text-white/80 hover:text-white">
+                    {s.title.replace(' Websites', '').replace('Search Engine Optimisation', 'SEO')}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="md:col-span-3">
+            <p className="eyebrow text-white/45 mb-5">Get in touch</p>
+            <ul className="space-y-3 text-sm text-white/80">
               <li>
-                <a href="mailto:info@abledigital.site" className="no-underline" style={{ color: 'inherit' }}>
-                  info@abledigital.site
+                <a href={`mailto:${brand.email}`} className="link-underline no-underline text-white">
+                  {brand.email}
                 </a>
               </li>
-              <li>Serving clients worldwide — remote</li>
+              {contactLines.map((c) => (
+                <li key={c.id}>
+                  <a href={c.phoneHref} className="link-underline no-underline text-white/80 hover:text-white">
+                    {c.phoneDisplay}
+                  </a>
+                </li>
+              ))}
               <li>
-                <a href="https://wa.me/447988373847" target="_blank" rel="noreferrer" className="no-underline" style={{ color: 'inherit' }}>
-                  WhatsApp us
+                <a
+                  href={contactLines[0].whatsapp}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1 no-underline text-[#D4AF37]"
+                >
+                  WhatsApp us <ArrowUpRight size={14} />
                 </a>
               </li>
+              <li className="text-white/50">Serving clients worldwide — remote</li>
             </ul>
           </div>
         </div>
 
-        <div className="pt-6 border-t flex flex-col md:flex-row items-center justify-between gap-3" style={{ borderColor: isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.06)' }}>
-          <Typography sx={{ color: isDark ? '#7a7a7a' : '#9ca3af', fontSize: '0.8rem' }}>
-            © {year} Able Digital. All rights reserved.
-          </Typography>
-          <Typography sx={{ color: isDark ? '#7a7a7a' : '#9ca3af', fontSize: '0.8rem' }}>
-            Get Found. Generate Leads. Book More Jobs.
-          </Typography>
+        <p
+          className="display-xl select-none mt-20 md:mt-28 text-white/[0.06] whitespace-nowrap overflow-hidden"
+          style={{ fontSize: 'clamp(3rem, 15.5vw, 15rem)' }}
+          aria-hidden="true"
+        >
+          Able Digital
+        </p>
+
+        <div className="py-6 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-white/45">
+          <p>© {year} Able Digital. All rights reserved.</p>
+          <p>{brand.tagline}</p>
         </div>
-      </Container>
-    </Box>
+      </div>
+    </footer>
   );
 };
 

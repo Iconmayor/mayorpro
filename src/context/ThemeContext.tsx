@@ -27,7 +27,7 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   // The editorial light presentation is the default on a visitor's first visit.
   // The versioned key intentionally ignores older theme preferences from before
   // the light-first redesign, while preserving any new choice made with the toggle.
-  const themePreferenceKey = 'able-digital-theme-v2';
+  const themePreferenceKey = 'able-digital-theme-v3';
   const [mode, setMode] = useState<ThemeMode>(() => {
     try {
       return localStorage.getItem(themePreferenceKey) === 'dark' ? 'dark' : 'light';
