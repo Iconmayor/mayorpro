@@ -6,7 +6,6 @@ import WhatsAppButton from '@/components/WhatsAppButton';
 import PageHeader from '@/components/agency/PageHeader';
 import Reveal from '@/components/agency/Reveal';
 import ContactBlock from '@/components/sections/ContactBlock';
-import profile from '@/assets/profile.webp';
 import { bio, agencyServices } from '@/data/agency';
 
 const About: React.FC = () => (
@@ -23,28 +22,15 @@ const About: React.FC = () => (
       <main className="flex-1">
         <PageHeader
           eyebrow="About"
-          title="A studio built on craft, clarity and results"
+          title="A growth partner built around results"
           intro={bio.short}
         />
 
         <section className="bg-[#e9e8e4] text-[#0b0b0b] py-20 md:py-32">
           <div className="mx-auto max-w-[1500px] px-5 sm:px-8 lg:px-12 grid gap-14 lg:grid-cols-12">
             <Reveal className="lg:col-span-4">
-              <figure className="max-w-sm">
-                <img
-                  src={profile}
-                  alt={`${bio.founder}, ${bio.role}`}
-                  loading="lazy"
-                  decoding="async"
-                  width={1000}
-                  height={1000}
-                  className="aspect-square w-full rounded-full object-cover shadow-[0_30px_60px_-30px_rgba(0,0,0,0.5)]"
-                />
-                <figcaption className="mt-6 text-center">
-                  <p className="font-display text-xl uppercase tracking-tight">{bio.founder}</p>
-                  <p className="mt-1 text-xs uppercase tracking-[0.16em] text-black/55">{bio.role}</p>
-                </figcaption>
-              </figure>
+              <p className="eyebrow text-black/50 mb-4">What we deliver</p>
+              <h2 className="display-md" style={{ fontSize: 'clamp(1.8rem, 3vw, 2.8rem)' }}>More leads. More customers. More booked jobs.</h2>
             </Reveal>
 
             <Reveal className="lg:col-span-7 lg:col-start-6" delay={0.1}>
@@ -53,7 +39,7 @@ const About: React.FC = () => (
                   <p key={p}>{p}</p>
                 ))}
               </div>
-              <p className="eyebrow text-black/45 mt-12 mb-4">What we do</p>
+              <p className="eyebrow text-black/45 mt-12 mb-4">Our services</p>
               <div className="flex flex-wrap gap-2">
                 {agencyServices.map((s) => (
                   <span key={s.id} className="rounded-full border border-black/25 px-4 py-2 text-[0.7rem] uppercase tracking-[0.14em] text-black/70">
@@ -68,8 +54,8 @@ const About: React.FC = () => (
         <section className="bg-[#f3f2ee] text-[#0b0b0b] py-20 md:py-32">
           <div className="mx-auto max-w-[1500px] px-5 sm:px-8 lg:px-12">
             <Reveal>
-              <p className="eyebrow text-black/50 mb-4">How we think</p>
-              <h2 className="display-lg max-w-3xl">Principles we work by</h2>
+              <p className="eyebrow text-black/50 mb-4">How we work</p>
+              <h2 className="display-lg max-w-3xl">What you can expect</h2>
             </Reveal>
             <div className="mt-14 grid gap-px bg-black/15 border border-black/15 sm:grid-cols-2 lg:grid-cols-4">
               {bio.principles.map((p, i) => (

@@ -22,8 +22,7 @@ const ServicesList: React.FC = () => {
                 do
               </h2>
               <p className="mt-8 max-w-sm text-sm leading-relaxed text-white/60">
-                Six connected services, from the website itself to the search visibility and campaigns that bring
-                customers to it.
+                Eight connected services that bring in more leads, turn them into customers and fill your calendar with booked jobs.
               </p>
               <Link
                 to="/services"

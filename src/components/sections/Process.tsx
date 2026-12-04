@@ -7,7 +7,7 @@ const Process: React.FC = () => (
     <div className="mx-auto max-w-[1500px] px-5 sm:px-8 lg:px-12">
       <Reveal>
         <p className="eyebrow text-black/50 mb-4">How we work</p>
-        <h2 className="display-lg max-w-4xl">From first call to a site that works for you</h2>
+        <h2 className="display-lg max-w-4xl">From first call to booked jobs</h2>
       </Reveal>
 
       <ol className="mt-16 md:mt-24 grid gap-px bg-black/15 border border-black/15 md:grid-cols-4">

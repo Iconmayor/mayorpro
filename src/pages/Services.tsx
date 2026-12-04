@@ -14,10 +14,10 @@ import { agencyServices } from '@/data/agency';
 const Services: React.FC = () => (
   <>
     <Helmet>
-      <title>Services | Web Design, WordPress, Elementor Pro, SEO & Lead Generation | Able Digital</title>
+      <title>Services | Websites, SEO, Lead Generation, Ads & Automation | Able Digital</title>
       <meta
         name="description"
-        content="Website design and development, WordPress, Elementor Pro, SEO, digital marketing and lead generation, and Google Business Profile optimisation from Able Digital."
+        content="Website design and development, AI and automation, SEO, Google Business Profile, lead generation, paid ads, UI/UX design and website maintenance from Able Digital."
       />
     </Helmet>
     <div className="min-h-screen flex flex-col bg-[#0b0b0b]">
@@ -27,10 +27,10 @@ const Services: React.FC = () => (
           eyebrow="Services"
           title={
             <>
-              Everything you need to get found and get enquiries
+              Everything your business needs to grow
             </>
           }
-          intro="Six connected services, from the website itself to the search visibility, local presence and campaigns that bring customers to it."
+          intro="Eight connected services that bring in more leads, turn them into customers and fill your calendar with booked jobs."
         />
 
         <section className="bg-[#e9e8e4] text-[#0b0b0b]">

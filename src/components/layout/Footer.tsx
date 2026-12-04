@@ -24,8 +24,7 @@ const Footer: React.FC = () => {
               </span>
             </Link>
             <p className="mt-6 max-w-sm text-sm leading-relaxed text-white/60">
-              Web design, WordPress, SEO and lead generation for businesses that want to get found, generate enquiries
-              and book more jobs.
+              Websites, SEO, Google Business Profile, lead generation, paid ads and automation for businesses that want more leads, more customers and more booked jobs.
             </p>
           </div>
 

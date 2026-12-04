@@ -21,8 +21,8 @@ const Projects: React.FC = () => (
       <main className="flex-1">
         <PageHeader
           eyebrow="Our work"
-          title="Real websites. Live and ready to explore."
-          intro="Websites across industries, each with a screenshot and a link to the live project. Get in touch for scope, timelines and details on any of them."
+          title="Real businesses. Real digital presence."
+          intro="Projects across industries, each with a screenshot and a link to explore it. Get in touch for scope, timelines and details on any of them."
         />
         <SelectedWork />
         <ContactBlock />
