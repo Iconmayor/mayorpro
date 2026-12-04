@@ -274,3 +274,10 @@ section { transition: background-color .28s ease, background .28s ease; }
 @media (prefers-reduced-motion: reduce) {
   .marquee-track { animation: none; }
 }
+
+/* Cinematic hero */
+@keyframes heroFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+.hero-float { animation: heroFloat 5s ease-in-out infinite; }
+@keyframes heroBokeh { 0%, 100% { transform: translate3d(0, 0, 0); opacity: 0.5; } 50% { transform: translate3d(20px, -30px, 0); opacity: 0.9; } }
+.hero-bokeh { animation: heroBokeh 9s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .hero-float, .hero-bokeh { animation: none; } }

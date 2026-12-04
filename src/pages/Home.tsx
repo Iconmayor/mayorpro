@@ -3,7 +3,7 @@ import { Helmet } from 'react-helmet-async';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import WhatsAppButton from '@/components/WhatsAppButton';
-import Hero from '@/components/sections/Hero';
+import Hero from '@/components/hero/CinematicHero';
 import Intro from '@/components/sections/Intro';
 import ServicesList from '@/components/sections/ServicesList';
 import SelectedWork from '@/components/sections/SelectedWork';
